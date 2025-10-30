@@ -1,0 +1,140 @@
+{% extends 'band/base.html' %}
+
+{% block title %}Home - The Electric Dreamers{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">The Electric Dreamers</h1>
+        <p class="lead mb-4">Where dreams meet reality through the power of music</p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <p class="mb-4">
+                    We are a progressive rock band that pushes the boundaries of sound and emotion. 
+                    Our music is a journey through time and space, blending classic rock elements with 
+                    modern electronic influences to create something truly unique.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'band:discography' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-music"></i> Listen Now
+                    </a>
+                    <a href="{% url 'band:tour_dates' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-calendar"></i> See Us Live
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Band Members Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Meet the Band</h2>
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
+                        <h5 class="card-title">Alex "Thunder" Rodriguez</h5>
+                        <p class="card-text text-muted">Lead Vocals & Guitar</p>
+                        <p class="card-text small">The voice and soul of the band, Alex brings raw emotion to every performance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-user-circle fa-4x text-success mb-3"></i>
+                        <h5 class="card-title">Sarah "Lightning" Chen</h5>
+                        <p class="card-text text-muted">Lead Guitar</p>
+                        <p class="card-text small">Sarah's lightning-fast fingers create the electrifying solos that define our sound.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-user-circle fa-4x text-warning mb-3"></i>
+                        <h5 class="card-title">Mike "Pulse" Johnson</h5>
+                        <p class="card-text text-muted">Bass Guitar</p>
+                        <p class="card-text small">Mike's rhythmic bass lines provide the foundation that drives our music forward.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-user-circle fa-4x text-danger mb-3"></i>
+                        <h5 class="card-title">Emma "Storm" Williams</h5>
+                        <p class="card-text text-muted">Drums & Percussion</p>
+                        <p class="card-text small">Emma's powerful drumming creates the storm that carries our music to new heights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest News Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Latest News</h2>
+        {% if latest_news %}
+            <div class="row">
+                {% for news in latest_news %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            {% if news.image %}
+                                <img src="{{ news.image.url }}" class="card-img-top" alt="{{ news.title }}">
+                            {% else %}
+                                <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="fas fa-newspaper fa-3x"></i>
+                                </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ news.title }}</h5>
+                                <p class="card-text text-muted small">
+                                    <i class="fas fa-calendar"></i> {{ news.published_date|date:"F d, Y" }}
+                                    <br>
+                                    <i class="fas fa-user"></i> {{ news.author.username }}
+                                </p>
+                                <p class="card-text">{{ news.content|truncatewords:20 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center">
+                <p class="text-muted">No news available at the moment. Check back soon!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h2 class="mb-4">Join the Dream</h2>
+                <p class="lead mb-4">
+                    Be part of our musical journey. Follow us on social media, 
+                    stay updated with our latest releases, and join us at our live shows.
+                </p>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'band:register' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus"></i> Join Our Community
+                    </a>
+                {% else %}
+                    <a href="{% url 'band:discography' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-music"></i> Explore Our Music
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

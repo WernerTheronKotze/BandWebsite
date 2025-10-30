@@ -1,0 +1,65 @@
+# --- Python bytecode / cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+.pyenv/
+
+# --- Dependency/build artifacts ---
+build/
+dist/
+*.egg-info/
+.eggs/
+.Python
+
+# --- Logs & debug ---
+*.log
+*.pot
+
+# --- Coverage/testing ---
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+coverage.xml
+
+# --- Type checker ---
+.mypy_cache/
+.pyre/
+.pytype/
+
+# --- Django specific ---
+# Local database
+/db.sqlite3
+
+# Static & media generated at runtime
+/staticfiles/
+/static/CACHE/
+/media/
+
+# --- Environment variables ---
+.env
+.env.*
+*.env
+
+# --- IDE/editor/system files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Node (if present) ---
+node_modules/
+
+# --- Docker (if present) ---
+*.pid

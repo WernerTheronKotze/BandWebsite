@@ -1,0 +1,232 @@
+{% extends 'band/base.html' %}
+
+{% block title %}Tour Dates - The Electric Dreamers{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-success text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <h1 class="display-4 fw-bold">Tour Dates</h1>
+                <p class="lead">Experience the magic live on stage</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <i class="fas fa-calendar-alt fa-4x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Shows Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-rocket text-success"></i> Upcoming Shows
+        </h2>
+        
+        {% if upcoming_shows %}
+            <div class="row">
+                {% for show in upcoming_shows %}
+                    <div class="col-lg-6 mb-4">
+                        <div class="card tour-date-card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 text-center">
+                                        <div class="bg-success text-white rounded p-3 mb-3">
+                                            <div class="fw-bold">{{ show.date|date:"M" }}</div>
+                                            <div class="h3 mb-0">{{ show.date|date:"d" }}</div>
+                                            <div class="small">{{ show.date|date:"Y" }}</div>
+                                        </div>
+                                        <div class="text-muted small">
+                                            {{ show.date|date:"g:i A" }}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <h5 class="card-title fw-bold">{{ show.venue }}</h5>
+                                        <p class="card-text text-muted mb-2">
+                                            <i class="fas fa-map-marker-alt"></i> {{ show.city }}, {{ show.country }}
+                                        </p>
+                                        {% if show.description %}
+                                            <p class="card-text">{{ show.description|truncatewords:20 }}</p>
+                                        {% endif %}
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            {% if show.ticket_price %}
+                                                <span class="badge bg-primary fs-6">
+                                                    <i class="fas fa-ticket-alt"></i> ${{ show.ticket_price }}
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-info fs-6">
+                                                    <i class="fas fa-ticket-alt"></i> TBA
+                                                </span>
+                                            {% endif %}
+                                            {% if show.is_sold_out %}
+                                                <span class="badge bg-danger fs-6">Sold Out</span>
+                                            {% else %}
+                                                <span class="badge bg-success fs-6">Tickets Available</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-0">
+                                <div class="d-grid">
+                                    {% if show.is_sold_out %}
+                                        <button class="btn btn-outline-secondary" disabled>
+                                            <i class="fas fa-times"></i> Sold Out
+                                        </button>
+                                    {% else %}
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-ticket-alt"></i> Get Tickets
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-calendar-times fa-5x text-muted mb-4"></i>
+                <h3 class="text-muted">No Upcoming Shows</h3>
+                <p class="text-muted">We're planning our next tour. Stay tuned for announcements!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Past Shows Section -->
+{% if past_shows %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-history text-muted"></i> Past Shows
+        </h2>
+        <div class="row">
+            {% for show in past_shows|slice:":6" %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card border-0 bg-transparent">
+                        <div class="card-body text-center">
+                            <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                                 style="width: 80px; height: 80px;">
+                                <div class="text-center">
+                                    <div class="fw-bold">{{ show.date|date:"M" }}</div>
+                                    <div class="h5 mb-0">{{ show.date|date:"d" }}</div>
+                                </div>
+                            </div>
+                            <h6 class="card-title">{{ show.venue }}</h6>
+                            <p class="card-text text-muted small">
+                                {{ show.city }}, {{ show.country }}
+                            </p>
+                            <small class="text-muted">
+                                {{ show.date|date:"F d, Y" }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% if past_shows.count > 6 %}
+            <div class="text-center">
+                <p class="text-muted">And {{ past_shows.count|add:"-6" }} more shows...</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Tour Stats Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Tour Statistics</h2>
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-check fa-3x text-success mb-3"></i>
+                        <h3 class="fw-bold">{{ upcoming_shows.count }}</h3>
+                        <p class="text-muted">Upcoming Shows</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-minus fa-3x text-secondary mb-3"></i>
+                        <h3 class="fw-bold">{{ past_shows.count }}</h3>
+                        <p class="text-muted">Past Shows</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body">
+                        <i class="fas fa-globe fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">
+                            {% if upcoming_shows or past_shows %}
+                                {% with countries=upcoming_shows|add:past_shows %}
+                                    {% for show in countries %}
+                                        {% if forloop.first %}
+                                            {% with unique_countries=show.country %}
+                                                {% for show2 in countries %}
+                                                    {% if show2.country != show.country %}
+                                                        {% with unique_countries=unique_countries|add:", "|add:show2.country %}{% endwith %}
+                                                    {% endif %}
+                                                {% endfor %}
+                                                {{ unique_countries|length }}
+                                            {% endwith %}
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endwith %}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </h3>
+                        <p class="text-muted">Countries Visited</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                        <h3 class="fw-bold">
+                            {% if upcoming_shows or past_shows %}
+                                {% with total_venues=upcoming_shows|add:past_shows %}
+                                    {{ total_venues.count }}
+                                {% endwith %}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </h3>
+                        <p class="text-muted">Venues Played</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h2 class="mb-4">Join Us on Tour</h2>
+                <p class="lead mb-4">
+                    Don't miss the chance to experience our music live. Get your tickets early!
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'band:discography' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-music"></i> Listen to Our Music
+                    </a>
+                    <a href="{% url 'band:home' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
