@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Venv
+.venv/
+venv/
+ENV/
+
+# Git
+.git/
+.gitignore
+
+# Django runtime/media/static artifacts
+staticfiles/
+static/CACHE/
+media/
+
+# Local DB (use volume if needed)
+db.sqlite3
+
+# Sphinx build output
+docs/_build/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
