@@ -1,3 +1,8 @@
+"""Public-facing views for the band website.
+
+Provides pages for home, discography, tour dates, auth, and profiles.
+"""
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
